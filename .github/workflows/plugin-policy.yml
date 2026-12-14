@@ -1,0 +1,41 @@
+name: Plugin file policy
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  plugin-policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the trusted review base
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Validate Git objects without checking out proposed files
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          if [[ -n "$PR_NUMBER" ]]; then
+            [[ "$PR_NUMBER" =~ ^[0-9]+$ ]] || exit 1
+            git fetch --no-tags --no-recurse-submodules --depth=1 https://github.com/getforma-dev/agent-tools.git "refs/pull/$PR_NUMBER/head"
+            if [[ "$(git rev-parse 'FETCH_HEAD^{commit}')" != "$EXPECTED_SHA" ]]; then
+              echo "Proposed commit changed during validation." >&2
+              exit 1
+            fi
+          fi
+          python3 -I .github/policy/check.py "$EXPECTED_SHA"
+

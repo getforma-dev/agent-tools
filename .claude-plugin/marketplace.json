@@ -1,0 +1,21 @@
+{
+  "name": "getforma-agent-tools",
+  "owner": {
+    "name": "Forma",
+    "url": "https://getforma.dev"
+  },
+  "description": "Forma Stack project skills and local development tools.",
+  "plugins": [
+    {
+      "name": "forma-stack",
+      "description": "Build and check Forma 3.2 applications using the project's own CLI.",
+      "version": "3.2.2",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/getforma-dev/agent-tools.git",
+        "ref": "v3.2.2",
+        "path": "plugin"
+      }
+    }
+  ]
+}

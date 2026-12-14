@@ -1,0 +1,12 @@
+{
+  "name": "forma-stack",
+  "version": "3.2.2",
+  "description": "Use the Forma Stack skill and the current project's read-only Forma MCP server.",
+  "author": {
+    "name": "Forma",
+    "url": "https://getforma.dev"
+  },
+  "homepage": "https://getforma.dev",
+  "repository": "https://github.com/getforma-dev/agent-tools",
+  "license": "MIT"
+}

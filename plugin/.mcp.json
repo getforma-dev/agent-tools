@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "forma-stack": {
+      "command": "node",
+      "args": [
+        "admin/node_modules/@getforma/cli/bin/forma.js",
+        "mcp"
+      ]
+    }
+  }
+}
