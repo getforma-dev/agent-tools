@@ -9,4 +9,16 @@ The server starts with `node admin/node_modules/@getforma/cli/bin/forma.js mcp`.
 /plugin install forma-stack@getforma-agent-tools
 ```
 
+## Install for one project
+
+To enable the plugin only for yourself in this project, run these commands from the project root in your terminal.
+
+```sh
+claude plugin marketplace add --scope local getforma-dev/agent-tools#v3.2.2
+claude plugin install --scope local forma-stack@getforma-agent-tools
+claude plugin list --json
+```
+
+Find `forma-stack@getforma-agent-tools` in the list. Its version should be `3.2.2`, its scope should be `local`, and `enabled` should be `true`. Check that `projectPath` points to your application root.
+
 The marketplace entry points to the plugin at the matching Git tag. The skill and local launcher configuration come from the corresponding Forma CLI release. See the [Forma documentation](https://getforma.dev/docs/3.2/agents/).
